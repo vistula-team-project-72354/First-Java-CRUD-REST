@@ -166,9 +166,9 @@ curl.exe http://localhost:8080/api/customers/statistics
 ```
 
 The test suite covers the user interface of the previous assignment and the new
-REST API: every CRUD endpoint, filtering by name, `/api/info`, and the `400`
-and `404` answers. The test of `/api/customers/statistics` comes with the pull
-request of the project partner.
+REST API: every CRUD endpoint, filtering by name, `/api/info`, the `400`
+and `404` answers, and `/api/customers/statistics`, whose test was written by
+the project partner and came with his pull request.
 
 Requests can also be sent by hand with:
 
@@ -196,9 +196,9 @@ code and answer.
 | [`08-error-404.png`](doc/08-error-404.png) | `GET /api/customers/999` &rarr; `404 Not Found` |
 | [`09-error-400.png`](doc/09-error-400.png) | `POST /api/customers` with invalid data &rarr; `400 Bad Request` |
 | [`10-api-info.png`](doc/10-api-info.png) | `GET /api/info` &rarr; `200 OK` |
-| `11-statistics.png` | `GET /api/customers/statistics` &rarr; `200 OK` &mdash; added once the pull request of the project partner is merged |
+| [`11-statistics.png`](doc/11-statistics.png) | `GET /api/customers/statistics` &rarr; `200 OK` &mdash; the endpoint contributed by the project partner, so the answer carries his student ID `71661` |
 | [`startup-log.txt`](doc/startup-log.txt) | console output of the application start |
-| [`test-output.txt`](doc/test-output.txt) | console output of `mvnw clean test`: 23 tests, no failures |
+| [`test-output.txt`](doc/test-output.txt) | console output of `mvnw clean test`: 24 tests, no failures |
 
 ## Team collaboration
 
@@ -206,8 +206,13 @@ Work in pairs with **Denys Rybka, student ID 71661**.
 
 | Pull request | Author | What it adds |
 |---|---|---|
-| _to be filled in_ | Denys Rybka (71661) | `GET /api/customers/statistics` in this repository |
-| _to be filled in_ | Kateryna Kalyna (72354) | `GET /api/customers/statistics` in the partner's repository |
+| [vistula-team-project-72354/First-Java-CRUD-REST#2](https://github.com/vistula-team-project-72354/First-Java-CRUD-REST/pull/2) | Denys Rybka (71661) | `GET /api/customers/statistics` in this repository |
+| [vistula-team-project-71661/First-Java-CRUD-REST#1](https://github.com/vistula-team-project-71661/First-Java-CRUD-REST/pull/1) | Kateryna Kalyna (72354) | `GET /api/customers/statistics` in the partner's repository |
+
+In both pull requests `totalCustomers` is read from the database with
+`CustomerRepository.count()` on every request, so the number is never
+hardcoded, and `contributorStudentId` names the student who wrote the
+endpoint.
 
 ## Project structure
 
@@ -220,6 +225,7 @@ src/main/java/com/example/crudwithvaadin/
 ├── MainView.java                    Vaadin grid, filter and layout
 └── api/
     ├── CustomerRestController.java  /api/customers endpoints
+    ├── CustomerStatisticsController.java  /api/customers/statistics
     ├── CustomerRequest.java         request body with validation rules
     ├── CustomerNotFoundException.java
     ├── ApiError.java                body of the error answers
@@ -237,5 +243,6 @@ src/test/java/com/example/crudwithvaadin/
 ├── MainViewTests.java
 └── api/
     ├── CustomerRestControllerTests.java
+    ├── CustomerStatisticsControllerTests.java
     └── InfoControllerTests.java
 ```
